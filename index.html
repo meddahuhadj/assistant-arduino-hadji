@@ -1,0 +1,903 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta name="description" content="HADJ Arduino Voice Assistant with Gemini 2.5">
+  <meta name="theme-color" content="#00979D">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="HADJ Arduino">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="application-name" content="HADJ Arduino Assistant">
+  <meta name="msapplication-TileColor" content="#00979D">
+  <meta name="msapplication-tap-highlight" content="no">
+  <title>HADJ ARDUINO ASSISTANT</title>
+
+  <!-- PWA Manifest -->
+  <link rel="manifest" href="data:application/json;base64,eyJuYW1lIjoiSEFKRCBBUlVJTk9PIEFTU0lTVEFOVCIsInNob3J0X25hbWUiOiJIQUpEIEFyZHVpbm8iLCJkZXNjcmlwdGlvbiI6IkFyZHVpbn8gVm9pY2UgQXNzaXN0YW50IHdpdGggR2VtaW5pIDIuNSIsInN0YXJ0X3VybCI6Ii4iLCJkaXNwbGF5Ijoic3RhbmRhbG9uZSIsImJhY2tncm91bmRfY29sb3IiOiIjMDAzMjM1IiwidGhlbWVfY29sb3IiOiIjMDA5NzlEIiwib3JpZW50YXRpb24iOiJhbnkiLCJpY29ucyI6W3sic3JjIjoiZGF0YTppbWFnZS9zdmcreG1sLCUzQ3N2ZyB4bWxucz0naHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmcnIHZpZXdCb3g9JzAgMCA1MTIgNTEyJyUzRSUzQ3JlY3Qgd2lkdGg9JzUxMicgaGVpZ2h0PSc1MTInIHJ4PSc2NCcgZmlsbD0nJTIzMDA5NzlEJyUzRSUzQy9yZWN0JTNFJTNDdGV4dCB4PSc1MCUyNScgeT0nNDAlMjUnIGZvbnQtc2l6ZT0nMTYwJyBmaWxsPSd3aGl0ZScgZm9udC13ZWlnaHQ9JzkwMCcgdGV4dC1hbmNob3I9J21pZGRsZSclM0VIQSUzQy90ZXh0JTNFJTNDdGV4dCB4PSc1MCUyNScgeT0nNjUlMjUnIGZvbnQtc2l6ZT0nODAnIGZpbGw9JyUyM0ZGQzEwNycgZm9udC13ZWlnaHQ9JzcwMCcgdGV4dC1hbmNob3I9J21pZGRsZSclM0VBUkRVSU5PJTNCL3RleHQlM0UlM0N0ZXh0IHg9JzUwJTI1JyB5PSc4NSUyNScgZm9udC1zaXplPSczNScgZmlsbD0nd2hpdGUnIG9wYWNpdHk9JzAuOCcgdGV4dC1hbmNob3I9J21pZGRsZSclM0FTU0lTVEFOVCUzQy90ZXh0JTNFJTNDL2clM0UlM0MvZyUzRSUzQy9zdmclM0UiLCJzaXplcyI6IjUxMng1MTIiLCJ0eXBlIjoiaW1hZ2Uvc3ZnK3htbCJ9XSwiY2F0ZWdvcnllcyI6WyJlZHVjYXRpb24iLCJ0b29scyJdLCJzaG9ydGN1dHMiOlt7Im5hbWUiOiJIQUpEIEFyZHVpbm8iLCJ1cmwiOiIuIiwic2hvcnRfY29udmV5YW5jZSI6eyJuYW1lIjoiT3BlbiBIQUpEIEFyZHVpbm8ifX1dfQ==">
+
+  <!-- Apple Touch Icons -->
+  <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 180'%3E%3Crect width='180' height='180' rx='22' fill='%2300979D'/%3E%3Ctext x='50%25' y='45%25' font-size='60' fill='white' font-weight='900' text-anchor='middle'%3EHA%3C/text%3E%3Ctext x='50%25' y='75%25' font-size='30' fill='%23FFC107' font-weight='700' text-anchor='middle'%3EARDUINO%3C/text%3E%3C/svg%3E">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Crect width='512' height='512' rx='64' fill='%2300979D'/%3E%3Ctext x='50%25' y='40%25' font-size='160' fill='white' font-weight='900' text-anchor='middle'%3EHA%3C/text%3E%3Ctext x='50%25' y='65%25' font-size='80' fill='%23FFC107' font-weight='700' text-anchor='middle'%3EARDUINO%3C/text%3E%3Ctext x='50%25' y='85%25' font-size='35' fill='white' opacity='0.8' text-anchor='middle'%3EASSISTANT%3C/text%3E%3C/svg%3E">
+
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background: linear-gradient(160deg, #003235 0%, #004D52 40%, #006B6F 100%);
+      color: #f8fafc;
+      min-height: 100vh;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .container {
+      max-width: 1200px; margin: 0 auto; padding: 1rem;
+      min-height: 100vh; display: flex; flex-direction: column;
+    }
+
+    header {
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 0.75rem 0; margin-bottom: 0.75rem; position: relative;
+    }
+
+    .logo-container { display: flex; align-items: center; gap: 0.75rem; }
+
+    .arduino-logo {
+      width: 48px; height: 48px;
+      background: linear-gradient(135deg, #00979D, #00B9C0);
+      border-radius: 10px; display: flex; align-items: center; justify-content: center;
+      font-weight: 900; font-size: 1.3rem; color: white;
+      box-shadow: 0 3px 12px rgba(0, 151, 157, 0.4);
+      position: relative; overflow: hidden;
+    }
+
+    .arduino-logo::after {
+      content: ''; position: absolute; top: -50%; left: -50%;
+      width: 200%; height: 200%;
+      background: linear-gradient(45deg, transparent 40%, rgba(255,255,255,0.15) 50%, transparent 60%);
+      animation: logo-shine 3s infinite;
+    }
+
+    @keyframes logo-shine {
+      0% { transform: translateX(-100%) rotate(45deg); }
+      100% { transform: translateX(100%) rotate(45deg); }
+    }
+
+    h1 { font-size: 1.4rem; font-weight: 800; letter-spacing: -0.02em; line-height: 1.2; }
+    h1 .hadj { background: linear-gradient(to right, #00E68A, #00B9C0); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+    h1 .arduino { background: linear-gradient(to right, #E67E22, #F39C12, #F1C40F); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+    h1 .assistant { color: #7FB3B8; -webkit-text-fill-color: #7FB3B8; }
+    .subtitle { color: #5A8F94; font-size: 0.7rem; letter-spacing: 0.03em; }
+
+    /* Arduino Board */
+    .arduino-board-container {
+      position: absolute; top: -12px; right: 0; z-index: 5;
+      animation: board-float 4s ease-in-out infinite;
+      filter: drop-shadow(0 6px 20px rgba(0,0,0,0.5));
+      transition: transform 0.3s;
+    }
+    .arduino-board-container:hover { transform: scale(1.05) rotate(0deg) !important; }
+    @keyframes board-float {
+      0%, 100% { transform: translateY(0) rotate(2deg); }
+      50% { transform: translateY(-6px) rotate(-1deg); }
+    }
+    .arduino-board-container img {
+      width: 140px; height: auto; border-radius: 6px; object-fit: contain;
+    }
+    @media (max-width: 900px) { .arduino-board-container img { width: 110px; } }
+    @media (max-width: 600px) { .arduino-board-container { top: -5px; right: -8px; } .arduino-board-container img { width: 80px; } }
+
+    .header-right { display: flex; align-items: center; gap: 0.75rem; }
+
+    /* Install Button */
+    .install-btn {
+      display: none; align-items: center; gap: 0.4rem;
+      background: linear-gradient(135deg, #E67E22, #F39C12);
+      color: white; border: none; border-radius: 2rem;
+      padding: 0.4rem 0.9rem; font-size: 0.7rem; font-weight: 700;
+      cursor: pointer; transition: all 0.3s;
+      box-shadow: 0 4px 16px rgba(230, 126, 34, 0.4);
+      animation: install-pulse 2s infinite;
+      font-family: inherit;
+    }
+    .install-btn.visible { display: flex; }
+    .install-btn:hover { transform: translateY(-1px); box-shadow: 0 6px 20px rgba(230, 126, 34, 0.5); }
+    .install-btn svg { width: 16px; height: 16px; }
+    @keyframes install-pulse {
+      0%, 100% { box-shadow: 0 4px 16px rgba(230, 126, 34, 0.4); }
+      50% { box-shadow: 0 4px 24px rgba(230, 126, 34, 0.7); }
+    }
+
+    .status-indicator {
+      display: flex; align-items: center; gap: 0.6rem;
+      background: rgba(0, 77, 82, 0.5); padding: 0.4rem 0.8rem;
+      border-radius: 2rem; border: 1px solid rgba(0, 151, 157, 0.3);
+    }
+
+    .status-dot {
+      width: 9px; height: 9px; border-radius: 50%;
+      background: #475569; transition: all 0.3s;
+    }
+    .status-dot.active {
+      background: #00E68A;
+      box-shadow: 0 0 10px rgba(0, 230, 138, 0.6);
+      animation: pulse 2s infinite;
+    }
+    .status-text { font-size: 0.65rem; text-transform: uppercase; letter-spacing: 0.08em; color: #7FB3B8; font-family: monospace; }
+    @keyframes pulse {
+      0%, 100% { opacity: 1; box-shadow: 0 0 10px rgba(0, 230, 138, 0.6); }
+      50% { opacity: 0.6; box-shadow: 0 0 5px rgba(0, 230, 138, 0.3); }
+    }
+
+    .tools-display { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-bottom: 0.75rem; min-height: 1.5rem; }
+
+    .tool-card {
+      background: rgba(0, 77, 82, 0.7); border: 1px solid rgba(0, 151, 157, 0.5);
+      padding: 0.3rem 0.6rem; border-radius: 2rem;
+      display: flex; align-items: center; gap: 0.3rem;
+      font-size: 0.75rem; backdrop-filter: blur(10px);
+      animation: tool-in 0.3s ease;
+    }
+    @keyframes tool-in { from { opacity: 0; transform: scale(0.9); } to { opacity: 1; transform: scale(1); } }
+    .tool-card.sensor { border-color: #00979D; }
+    .tool-card.actuator { background: rgba(230, 126, 34, 0.3); border-color: #E67E22; }
+    .tool-close { margin-left: 0.2rem; cursor: pointer; color: #64748b; transition: color 0.2s; font-size: 0.9rem; line-height: 1; }
+    .tool-close:hover { color: #ef4444; }
+
+    main { flex: 1; display: flex; flex-direction: column; gap: 0.75rem; }
+    @media (min-width: 768px) { main { flex-direction: row; } }
+
+    .video-section { flex: 1; display: flex; flex-direction: column; align-items: center; gap: 0.75rem; }
+
+    .camera-wrapper { position: relative; width: 100%; max-width: 640px; }
+
+    .video-container {
+      position: relative; width: 100%; aspect-ratio: 4/3;
+      border-radius: 1rem; overflow: hidden;
+      border: 2px solid rgba(0, 151, 157, 0.4);
+      background: #011A1D;
+      transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+    .video-container.active {
+      border-color: rgba(0, 151, 157, 0.8);
+      box-shadow: 0 0 30px rgba(0, 151, 157, 0.2), inset 0 0 30px rgba(0, 151, 157, 0.05);
+    }
+
+    video { width: 100%; height: 100%; object-fit: cover; transform: scaleX(-1); }
+
+    .video-overlay {
+      position: absolute; inset: 0;
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      color: #5A8F94; text-align: center; padding: 1.5rem;
+      background: rgba(1, 26, 29, 0.85); transition: opacity 0.4s;
+    }
+    .video-overlay .camera-icon { font-size: 2.5rem; margin-bottom: 0.75rem; opacity: 0.5; }
+    .video-overlay p { font-size: 0.85rem; max-width: 240px; line-height: 1.5; }
+
+    .visualizer {
+      position: absolute; bottom: 0.6rem; right: 0.6rem;
+      width: 60px; height: 60px;
+      display: flex; align-items: center; justify-content: center;
+      pointer-events: none;
+    }
+    .visualizer-core {
+      width: 40px; height: 40px; border-radius: 50%;
+      background: rgba(0, 151, 157, 0.8); backdrop-filter: blur(10px);
+      display: flex; align-items: center; justify-content: center;
+      transition: all 0.4s;
+    }
+    .visualizer-core.speaking { background: rgba(230, 126, 34, 0.9); animation: scale-pulse 0.8s infinite; }
+    .visualizer-core.listening { background: rgba(0, 151, 157, 0.9); box-shadow: 0 0 20px rgba(0, 151, 157, 0.5); }
+    @keyframes scale-pulse { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.12); } }
+    .visualizer svg { width: 18px; height: 18px; color: white; }
+
+    /* Button inside camera */
+    .camera-button-area {
+      position: absolute; bottom: 0.8rem; left: 50%; transform: translateX(-50%);
+      z-index: 10; display: flex; justify-content: center;
+    }
+    .control-btn {
+      display: flex; align-items: center; justify-content: center; gap: 0.5rem;
+      padding: 0.65rem 1.8rem; border: none; border-radius: 3rem;
+      font-weight: 700; font-size: 0.85rem; cursor: pointer;
+      transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+      letter-spacing: 0.02em; box-shadow: 0 6px 24px rgba(0, 0, 0, 0.4);
+      position: relative; overflow: hidden; backdrop-filter: blur(12px);
+    }
+    .control-btn::before {
+      content: ''; position: absolute; top: 0; left: -100%;
+      width: 100%; height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,0.15), transparent);
+      transition: left 0.5s;
+    }
+    .control-btn:hover::before { left: 100%; }
+    .control-btn:active { transform: scale(0.96); }
+    .control-btn.start {
+      background: linear-gradient(135deg, rgba(0, 151, 157, 0.9), rgba(0, 185, 192, 0.9));
+      color: white; box-shadow: 0 6px 24px rgba(0, 151, 157, 0.5);
+    }
+    .control-btn.start:hover { box-shadow: 0 10px 32px rgba(0, 151, 157, 0.6); transform: translateY(-2px); }
+    .control-btn.stop {
+      background: linear-gradient(135deg, rgba(230, 126, 34, 0.9), rgba(243, 156, 18, 0.9));
+      color: white; box-shadow: 0 6px 24px rgba(230, 126, 34, 0.5);
+    }
+    .control-btn.stop:hover { box-shadow: 0 10px 32px rgba(230, 126, 34, 0.6); transform: translateY(-2px); }
+    .control-btn:disabled { opacity: 0.6; cursor: not-allowed; transform: none !important; }
+    .control-btn svg { width: 18px; height: 18px; flex-shrink: 0; }
+
+    .status-message { min-height: 1.2rem; text-align: center; font-weight: 500; font-size: 0.8rem; margin-top: 0.3rem; }
+    .status-message.listening { color: #00B9C0; }
+    .status-message.speaking { color: #E67E22; }
+    .status-message.connecting { color: #F39C12; }
+    .status-message.error { color: #f87171; }
+
+    /* Transcription */
+    .transcription-section { width: 100%; max-height: 350px; }
+    @media (min-width: 768px) { .transcription-section { width: 320px; max-height: none; } }
+
+    .transcription-container {
+      background: rgba(0, 50, 55, 0.6); backdrop-filter: blur(16px);
+      border-radius: 0.85rem; border: 1px solid rgba(0, 151, 157, 0.3);
+      padding: 1rem; height: 100%; overflow-y: auto;
+      display: flex; flex-direction: column; gap: 0.5rem;
+    }
+
+    .transcription-header {
+      display: flex; justify-content: space-between; align-items: center;
+      padding-bottom: 0.4rem; border-bottom: 1px solid rgba(0, 151, 157, 0.2);
+    }
+    .transcription-header h3 { color: #E67E22; font-size: 0.8rem; margin: 0; }
+    .transcription-actions { display: flex; gap: 0.3rem; }
+
+    .action-btn {
+      background: rgba(0, 77, 82, 0.6); border: 1px solid rgba(0, 151, 157, 0.4);
+      color: #7FB3B8; border-radius: 0.4rem; padding: 0.3rem 0.5rem;
+      font-size: 0.65rem; cursor: pointer; transition: all 0.2s;
+      display: flex; align-items: center; gap: 0.25rem; font-family: inherit;
+    }
+    .action-btn:hover { background: rgba(0, 151, 157, 0.3); color: white; border-color: #00979D; }
+    .action-btn.delete:hover { background: rgba(239, 68, 68, 0.3); border-color: #ef4444; color: #f87171; }
+    .action-btn.copied { background: rgba(0, 230, 138, 0.2); border-color: #00E68A; color: #00E68A; }
+    .action-btn svg { width: 13px; height: 13px; }
+
+    .transcription-messages { flex: 1; overflow-y: auto; display: flex; flex-direction: column; gap: 0.6rem; }
+    .transcription-empty { color: #5A8F94; text-align: center; padding: 1.5rem; font-style: italic; font-size: 0.8rem; }
+
+    .transcription-entry { display: flex; flex-direction: column; animation: msg-in 0.3s ease; }
+    @keyframes msg-in { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+    .transcription-entry.user { align-items: flex-end; }
+    .transcription-label { font-size: 0.55rem; text-transform: uppercase; letter-spacing: 0.1em; color: #5A8F94; margin-bottom: 0.15rem; padding: 0 0.4rem; }
+
+    .transcription-bubble {
+      max-width: 85%; padding: 0.55rem 0.75rem; border-radius: 0.85rem;
+      font-size: 0.8rem; line-height: 1.4; position: relative;
+    }
+    .transcription-entry.user .transcription-bubble {
+      background: linear-gradient(135deg, #007A80, #00979D);
+      color: white; border-top-right-radius: 0.2rem;
+    }
+    .transcription-entry.agent .transcription-bubble {
+      background: linear-gradient(135deg, #D35400, #E67E22);
+      color: white; border-top-left-radius: 0.2rem;
+    }
+
+    .bubble-copy-btn {
+      position: absolute; top: 0.25rem; right: 0.25rem;
+      background: rgba(0, 0, 0, 0.3); border: none;
+      color: rgba(255, 255, 255, 0.6); border-radius: 0.25rem;
+      padding: 0.15rem 0.3rem; cursor: pointer; font-size: 0.6rem;
+      transition: all 0.2s; opacity: 0; display: flex; align-items: center;
+    }
+    .transcription-entry:hover .bubble-copy-btn { opacity: 1; }
+    .bubble-copy-btn:hover { background: rgba(0, 0, 0, 0.5); color: white; }
+    .bubble-copy-btn.copied { background: rgba(0, 230, 138, 0.4); color: #00E68A; }
+    .bubble-copy-btn svg { width: 11px; height: 11px; }
+
+    .arduino-info {
+      background: rgba(0, 50, 55, 0.5); border: 1px solid rgba(0, 151, 157, 0.3);
+      border-radius: 0.6rem; padding: 0.75rem;
+    }
+    .arduino-info h3 { color: #E67E22; margin-bottom: 0.4rem; font-size: 0.8rem; }
+    .arduino-info ul { margin-left: 1rem; margin-top: 0.3rem; color: #7FB3B8; font-size: 0.75rem; line-height: 1.5; }
+
+    /* Toast */
+    .toast {
+      position: fixed; bottom: 1.5rem; left: 50%; transform: translateX(-50%) translateY(100px);
+      background: rgba(0, 77, 82, 0.95); border: 1px solid #00979D;
+      color: white; padding: 0.6rem 1.2rem; border-radius: 2rem;
+      font-size: 0.8rem; z-index: 2000; backdrop-filter: blur(16px);
+      transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+      box-shadow: 0 6px 24px rgba(0, 0, 0, 0.3);
+      display: flex; align-items: center; gap: 0.4rem;
+    }
+    .toast.show { transform: translateX(-50%) translateY(0); }
+    .toast.error { border-color: #ef4444; background: rgba(100, 20, 20, 0.95); }
+
+    /* Install Prompt Overlay */
+    .install-overlay {
+      position: fixed; inset: 0; background: rgba(0, 0, 0, 0.85);
+      display: none; align-items: center; justify-content: center;
+      z-index: 3000; padding: 1rem; backdrop-filter: blur(8px);
+    }
+    .install-overlay.show { display: flex; }
+    .install-dialog {
+      background: linear-gradient(160deg, #003235, #004D52);
+      border: 1px solid #00979D; border-radius: 1.2rem;
+      padding: 2rem; max-width: 420px; width: 100%;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5); text-align: center;
+    }
+    .install-dialog .app-icon {
+      width: 80px; height: 80px; margin: 0 auto 1rem;
+      background: linear-gradient(135deg, #00979D, #00B9C0);
+      border-radius: 18px; display: flex; align-items: center; justify-content: center;
+      font-weight: 900; font-size: 1.8rem; color: white;
+      box-shadow: 0 6px 20px rgba(0, 151, 157, 0.4);
+    }
+    .install-dialog h2 { color: #E67E22; font-size: 1.2rem; margin-bottom: 0.5rem; }
+    .install-dialog p { color: #7FB3B8; font-size: 0.8rem; line-height: 1.5; margin-bottom: 1.2rem; }
+    .install-dialog .platform-hint { color: #5A8F94; font-size: 0.7rem; margin-bottom: 1rem; font-style: italic; }
+    .install-dialog .btn-group { display: flex; gap: 0.6rem; }
+    .install-dialog .btn-install {
+      flex: 1; padding: 0.7rem; border: none; border-radius: 0.6rem;
+      background: linear-gradient(135deg, #00979D, #00B9C0);
+      color: white; font-weight: 700; font-size: 0.85rem; cursor: pointer; transition: all 0.2s;
+    }
+    .install-dialog .btn-install:hover { box-shadow: 0 4px 16px rgba(0, 151, 157, 0.4); }
+    .install-dialog .btn-cancel {
+      padding: 0.7rem 1rem; border: 1px solid rgba(0, 151, 157, 0.3);
+      border-radius: 0.6rem; background: transparent;
+      color: #7FB3B8; font-size: 0.85rem; cursor: pointer; transition: all 0.2s;
+    }
+    .install-dialog .btn-cancel:hover { border-color: #00979D; color: white; }
+
+    /* iOS Install Instructions */
+    .ios-instructions {
+      display: none; background: rgba(0, 50, 55, 0.5);
+      border: 1px solid rgba(0, 151, 157, 0.3); border-radius: 0.6rem;
+      padding: 0.8rem; margin-top: 0.5rem; font-size: 0.75rem; color: #7FB3B8;
+    }
+    .ios-instructions.show { display: block; }
+    .ios-instructions .step { display: flex; align-items: center; gap: 0.5rem; margin-bottom: 0.4rem; }
+    .ios-instructions .step:last-child { margin-bottom: 0; }
+    .ios-instructions .step-num {
+      width: 22px; height: 22px; border-radius: 50%;
+      background: rgba(0, 151, 157, 0.4); display: flex;
+      align-items: center; justify-content: center;
+      font-size: 0.65rem; font-weight: 700; color: white; flex-shrink: 0;
+    }
+
+    /* API Key Dialog */
+    .api-key-prompt {
+      position: fixed; inset: 0; background: rgba(0, 0, 0, 0.85);
+      display: flex; align-items: center; justify-content: center;
+      z-index: 1000; padding: 1rem; backdrop-filter: blur(8px);
+    }
+    .api-key-dialog {
+      background: linear-gradient(160deg, #003235, #004D52);
+      border: 1px solid #00979D; border-radius: 1rem;
+      padding: 1.5rem; max-width: 420px; width: 100%;
+      box-shadow: 0 16px 48px rgba(0, 0, 0, 0.5);
+    }
+    .api-key-dialog h2 { margin-bottom: 0.6rem; color: #E67E22; font-size: 1.2rem; }
+    .api-key-dialog p { margin-bottom: 1rem; color: #7FB3B8; font-size: 0.8rem; line-height: 1.5; }
+    .api-key-dialog input {
+      width: 100%; padding: 0.65rem 0.85rem; background: #011A1D;
+      border: 1px solid #00979D; border-radius: 0.5rem; color: white;
+      font-size: 0.8rem; margin-bottom: 0.8rem; outline: none; transition: border-color 0.2s;
+    }
+    .api-key-dialog input:focus { border-color: #00B9C0; box-shadow: 0 0 10px rgba(0, 151, 157, 0.3); }
+    .api-key-dialog .dialog-btn {
+      width: 100%; padding: 0.65rem; border: none; border-radius: 0.5rem;
+      background: linear-gradient(135deg, #00979D, #00B9C0);
+      color: white; font-weight: 700; font-size: 0.85rem; cursor: pointer; transition: all 0.2s;
+    }
+    .api-key-dialog .dialog-btn:hover { box-shadow: 0 4px 16px rgba(0, 151, 157, 0.4); }
+
+    ::-webkit-scrollbar { width: 5px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: rgba(0, 151, 157, 0.4); border-radius: 3px; }
+
+    @media (max-width: 767px) {
+      .camera-wrapper { max-width: 100%; }
+      h1 { font-size: 1.15rem; }
+      .status-indicator { padding: 0.35rem 0.6rem; }
+      .header-right { flex-wrap: wrap; justify-content: flex-end; gap: 0.4rem; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="logo-container">
+        <div class="arduino-logo">HA</div>
+        <div>
+          <h1><span class="hadj">HADJ</span> <span class="arduino">ARDUINO</span> <span class="assistant">ASSISTANT</span></h1>
+          <p class="subtitle">Voice assistant for Arduino projects</p>
+        </div>
+      </div>
+      <div class="header-right">
+        <button class="install-btn" id="installBtn" onclick="promptInstall()">
+          <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" /></svg>
+          Install
+        </button>
+        <div class="status-indicator">
+          <div class="status-dot" id="statusDot"></div>
+          <span class="status-text" id="statusText">IDLE</span>
+        </div>
+        <div class="arduino-board-container">
+          <img src="https://store.arduino.cc/cdn/shop/files/A000066_03.front_934x700.jpg"
+               alt="Arduino Uno R3"
+               onerror="this.onerror=null; this.src='https://upload.wikimedia.org/wikipedia/commons/3/38/Arduino_Uno_-_R3.jpg'; this.onerror=function(){this.style.display='none';}">
+        </div>
+      </div>
+    </header>
+
+    <div class="tools-display" id="toolsDisplay"></div>
+
+    <main>
+      <div class="video-section">
+        <div class="camera-wrapper">
+          <div class="video-container" id="videoContainer">
+            <video id="video" autoplay playsinline muted></video>
+            <div class="video-overlay" id="videoOverlay">
+              <div class="camera-icon">📷</div>
+              <p>Click the button below to start the Arduino assistant</p>
+            </div>
+            <div class="visualizer">
+              <div class="visualizer-core" id="visualizerCore">
+                <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 11a7 7 0 01-7 7m0 0a7 7 0 01-7-7m7 7v4m0 0H8m4 0h4m-4-8a3 3 0 01-3-3V5a3 3 0 116 0v6a3 3 0 01-3 3z" />
+                </svg>
+              </div>
+            </div>
+            <div class="camera-button-area">
+              <button id="controlBtn" class="control-btn start">
+                <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 10l4.553-2.276A1 1 0 0121 8.618v6.764a1 1 0 01-1.447.894L15 14M5 18h8a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z" />
+                </svg>
+                <span id="btnText">Start Assistant</span>
+              </button>
+            </div>
+            <canvas id="canvas" style="display:none"></canvas>
+          </div>
+        </div>
+        <div class="status-message" id="statusMessage"></div>
+      </div>
+
+      <div class="transcription-section">
+        <div class="transcription-container" id="transcriptionContainer">
+          <div class="transcription-header">
+            <h3>🤖 HADJ Arduino Assistant</h3>
+            <div class="transcription-actions">
+              <button class="action-btn" id="copyAllBtn" onclick="copyAllConversation()" title="Copy">
+                <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" /></svg>
+                Copy
+              </button>
+              <button class="action-btn delete" id="deleteAllBtn" onclick="deleteAllConversation()" title="Delete">
+                <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" /></svg>
+                Delete
+              </button>
+            </div>
+          </div>
+          <div class="transcription-messages" id="transcriptionMessages">
+            <div class="transcription-empty">Transcription will appear here...</div>
+            <div class="arduino-info">
+              <p style="color:#7FB3B8; font-size:0.75rem;">I can help you with:</p>
+              <ul>
+                <li>Arduino sketch programming</li>
+                <li>Connecting sensors/actuators</li>
+                <li>Arduino Cloud configuration</li>
+                <li>Circuit debugging</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <!-- Install Overlay -->
+  <div class="install-overlay" id="installOverlay">
+    <div class="install-dialog">
+      <div class="app-icon">HA</div>
+      <h2>Install HADJ Arduino Assistant</h2>
+      <p>Install the app on your device for quick access and a fullscreen experience.</p>
+      <div class="platform-hint" id="platformHint"></div>
+      <div class="ios-instructions" id="iosInstructions">
+        <div class="step"><span class="step-num">1</span> Tap the Share button <span style="font-size:1rem">⬆️</span></div>
+        <div class="step"><span class="step-num">2</span> Select "Add to Home Screen"</div>
+        <div class="step"><span class="step-num">3</span> Tap "Add"</div>
+      </div>
+      <div class="btn-group" id="installBtnGroup">
+        <button class="btn-cancel" onclick="closeInstallOverlay()">Later</button>
+        <button class="btn-install" id="btnDoInstall" onclick="doInstall()">Install</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="api-key-prompt" id="apiKeyPrompt" style="display:none">
+    <div class="api-key-dialog">
+      <h2>Gemini API Key Required</h2>
+      <p>Enter your Gemini API key. Get one at <a href="https://aistudio.google.com/apikey" target="_blank" style="color:#00B9C0">Google AI Studio</a>.</p>
+      <input type="password" id="apiKeyInput" placeholder="Enter your API key...">
+      <button onclick="saveApiKey()" class="dialog-btn">Save</button>
+    </div>
+  </div>
+
+  <script type="module">
+    import { GoogleGenAI } from 'https://esm.sh/@google/genai@^1.34.0';
+
+    // === PWA Install Logic ===
+    let deferredPrompt = null;
+    const isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent) && !window.MSStream;
+    const isStandalone = window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone;
+    const isAndroid = /Android/.test(navigator.userAgent);
+    const installBtn = document.getElementById('installBtn');
+    const installOverlay = document.getElementById('installOverlay');
+    const platformHint = document.getElementById('platformHint');
+    const iosInstructions = document.getElementById('iosInstructions');
+    const btnDoInstall = document.getElementById('btnDoInstall');
+    const installBtnGroup = document.getElementById('installBtnGroup');
+
+    // Show install button if not already installed
+    if (!isStandalone) {
+      installBtn.classList.add('visible');
+    }
+
+    window.addEventListener('beforeinstallprompt', (e) => {
+      e.preventDefault();
+      deferredPrompt = e;
+      installBtn.classList.add('visible');
+    });
+
+    window.addEventListener('appinstalled', () => {
+      installBtn.classList.remove('visible');
+      closeInstallOverlay();
+      showToast('App installed successfully!');
+    });
+
+    window.promptInstall = () => {
+      if (isStandalone) {
+        showToast('The app is already installed');
+        return;
+      }
+
+      installOverlay.classList.add('show');
+
+      if (isIOS) {
+        platformHint.textContent = 'Install via Safari browser';
+        iosInstructions.classList.add('show');
+        btnDoInstall.style.display = 'none';
+      } else if (isAndroid) {
+        platformHint.textContent = 'Install via Chrome or your browser';
+        iosInstructions.classList.remove('show');
+        btnDoInstall.style.display = '';
+        btnDoInstall.textContent = 'Install';
+      } else {
+        platformHint.textContent = 'Install on your desktop';
+        iosInstructions.classList.remove('show');
+        btnDoInstall.style.display = '';
+        btnDoInstall.textContent = 'Install on Desktop';
+      }
+    };
+
+    window.doInstall = async () => {
+      if (deferredPrompt) {
+        deferredPrompt.prompt();
+        const { outcome } = await deferredPrompt.userChoice;
+        deferredPrompt = null;
+        closeInstallOverlay();
+        if (outcome === 'accepted') {
+          showToast('Installing...');
+        }
+      } else {
+        closeInstallOverlay();
+        showToast('Use your browser menu to install', true);
+      }
+    };
+
+    window.closeInstallOverlay = () => {
+      installOverlay.classList.remove('show');
+    };
+
+    // Register Service Worker
+    if ('serviceWorker' in navigator) {
+      const swCode = `
+        const CACHE_NAME = 'hadj-arduino-v1';
+        const ASSETS = ['/'];
+        self.addEventListener('install', e => {
+          e.waitUntil(caches.open(CACHE_NAME).then(c => c.addAll(ASSETS)).then(() => self.skipWaiting()));
+        });
+        self.addEventListener('activate', e => {
+          e.waitUntil(caches.keys().then(keys => Promise.all(keys.filter(k => k !== CACHE_NAME).map(k => caches.delete(k)))).then(() => self.clients.claim()));
+        });
+        self.addEventListener('fetch', e => {
+          e.respondWith(caches.match(e.request).then(r => r || fetch(e.request).catch(() => caches.match('/'))));
+        });
+      `;
+      const swBlob = new Blob([swCode], { type: 'application/javascript' });
+      const swUrl = URL.createObjectURL(swBlob);
+      navigator.serviceWorker.register(swUrl).catch(() => {});
+    }
+
+    // === App State ===
+    const state = {
+      status: 'IDLE', session: null, mediaStream: null,
+      audioContextIn: null, audioContextOut: null, nextStartTime: 0,
+      activeSources: new Set(), frameInterval: null,
+      currentInputTranscription: '', currentOutputTranscription: '',
+      transcriptions: [], arduinoDevices: [], currentProject: null,
+      apiKey: localStorage.getItem('gemini_api_key')
+    };
+
+    const elements = {
+      statusDot: document.getElementById('statusDot'),
+      statusText: document.getElementById('statusText'),
+      statusMessage: document.getElementById('statusMessage'),
+      video: document.getElementById('video'),
+      canvas: document.getElementById('canvas'),
+      videoContainer: document.getElementById('videoContainer'),
+      videoOverlay: document.getElementById('videoOverlay'),
+      visualizerCore: document.getElementById('visualizerCore'),
+      transcriptionMessages: document.getElementById('transcriptionMessages'),
+      toolsDisplay: document.getElementById('toolsDisplay'),
+      controlBtn: document.getElementById('controlBtn'),
+      btnText: document.getElementById('btnText'),
+      apiKeyPrompt: document.getElementById('apiKeyPrompt'),
+      apiKeyInput: document.getElementById('apiKeyInput'),
+      copyAllBtn: document.getElementById('copyAllBtn'),
+      deleteAllBtn: document.getElementById('deleteAllBtn'),
+      toast: document.getElementById('toast')
+    };
+
+    // === Toast ===
+    let toastTimeout;
+    function showToast(msg, isError = false) {
+      clearTimeout(toastTimeout);
+      elements.toast.textContent = msg;
+      elements.toast.className = 'toast' + (isError ? ' error' : '');
+      requestAnimationFrame(() => elements.toast.classList.add('show'));
+      toastTimeout = setTimeout(() => elements.toast.classList.remove('show'), 2500);
+    }
+
+    // === Copy/Delete ===
+    function formatConversation() {
+      if (!state.transcriptions.length) return '';
+      const lines = ['=== HADJ Arduino Assistant ===', `Date: ${new Date().toLocaleString()}`, ''];
+      state.transcriptions.forEach(e => {
+        lines.push(`${e.role === 'user' ? '👤 You' : '🤖 HADJ Arduino'}:`);
+        lines.push(e.text);
+        lines.push('');
+      });
+      return lines.join('\n');
+    }
+
+    window.copyAllConversation = async () => {
+      if (!state.transcriptions.length) { showToast('No conversation to copy', true); return; }
+      const text = formatConversation();
+      try {
+        await navigator.clipboard.writeText(text);
+        elements.copyAllBtn.classList.add('copied');
+        elements.copyAllBtn.innerHTML = `<svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" /></svg> Copied!`;
+        showToast('Conversation copied');
+        setTimeout(() => {
+          elements.copyAllBtn.classList.remove('copied');
+          elements.copyAllBtn.innerHTML = `<svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" /></svg> Copy`;
+        }, 2000);
+      } catch {
+        const ta = document.createElement('textarea');
+        ta.value = text; ta.style.position = 'fixed'; ta.style.opacity = '0';
+        document.body.appendChild(ta); ta.select(); document.execCommand('copy');
+        document.body.removeChild(ta);
+        showToast('Conversation copied');
+      }
+    };
+
+    window.deleteAllConversation = () => {
+      if (!state.transcriptions.length) { showToast('No conversation to delete', true); return; }
+      state.transcriptions = [];
+      state.currentInputTranscription = '';
+      state.currentOutputTranscription = '';
+      updateTranscriptions();
+      showToast('Conversation deleted');
+    };
+
+    async function copySingleMessage(text, btn) {
+      try { await navigator.clipboard.writeText(text); } catch {
+        const ta = document.createElement('textarea');
+        ta.value = text; ta.style.position = 'fixed'; ta.style.opacity = '0';
+        document.body.appendChild(ta); ta.select(); document.execCommand('copy');
+        document.body.removeChild(ta);
+      }
+      btn.classList.add('copied');
+      btn.innerHTML = `<svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" /></svg>`;
+      showToast('Message copied');
+      setTimeout(() => {
+        btn.classList.remove('copied');
+        btn.innerHTML = `<svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" /></svg>`;
+      }, 2000);
+    }
+
+    // === Audio ===
+    function encode(bytes) { let b = ''; for (let i = 0; i < bytes.byteLength; i++) b += String.fromCharCode(bytes[i]); return btoa(b); }
+    function decode(b64) { const s = atob(b64), b = new Uint8Array(s.length); for (let i = 0; i < s.length; i++) b[i] = s.charCodeAt(i); return b; }
+    async function decodeAudioData(data, ctx, sr, ch) {
+      const d = new Int16Array(data.buffer), fc = d.length / ch, buf = ctx.createBuffer(ch, fc, sr);
+      for (let c = 0; c < ch; c++) { const cd = buf.getChannelData(c); for (let i = 0; i < fc; i++) cd[i] = d[i * ch + c] / 32768.0; }
+      return buf;
+    }
+    function createPcmBlob(data) {
+      const i16 = new Int16Array(data.length);
+      for (let i = 0; i < data.length; i++) i16[i] = Math.max(-1, Math.min(1, data[i])) * 32767;
+      return { data: encode(new Uint8Array(i16.buffer)), mimeType: 'audio/pcm;rate=16000' };
+    }
+    function blobToBase64(blob) {
+      return new Promise((res, rej) => { const r = new FileReader(); r.onloadend = () => res(r.result.split(',')[1]); r.onerror = rej; r.readAsDataURL(blob); });
+    }
+
+    // === UI ===
+    function updateStatus(s) {
+      state.status = s;
+      elements.statusText.textContent = s;
+      elements.statusDot.classList.toggle('active', s !== 'IDLE');
+      elements.statusMessage.className = 'status-message ' + s.toLowerCase();
+      elements.statusMessage.textContent = { 'IDLE': '', 'CONNECTING': 'Connecting...', 'LISTENING': 'Listening...', 'SPEAKING': 'HADJ Arduino speaking...', 'ERROR': 'Connection error' }[s] || '';
+      elements.videoContainer.classList.toggle('active', s !== 'IDLE');
+      elements.videoOverlay.style.display = s === 'IDLE' ? 'flex' : 'none';
+      elements.visualizerCore.className = 'visualizer-core';
+      if (s === 'SPEAKING') elements.visualizerCore.classList.add('speaking');
+      if (s === 'LISTENING') elements.visualizerCore.classList.add('listening');
+    }
+
+    function updateTools() {
+      const h = [];
+      state.arduinoDevices.forEach(d => h.push(`<div class="tool-card sensor"><span>🔌</span><span>${d.name}</span><span style="color:#7FB3B8">(${d.type})</span><span class="tool-close" onclick="removeDevice('${d.id}')">✕</span></div>`));
+      if (state.currentProject) h.push(`<div class="tool-card actuator"><span>📝</span><span>${state.currentProject.name}</span><span class="tool-close" onclick="removeProject()">✕</span></div>`);
+      elements.toolsDisplay.innerHTML = h.join('');
+    }
+
+    function updateTranscriptions() {
+      const msgs = elements.transcriptionMessages;
+      if (!state.transcriptions.length) {
+        msgs.innerHTML = `<div class="transcription-empty">Transcription will appear here...</div>
+          <div class="arduino-info"><h3>🤖 HADJ Arduino Assistant</h3>
+            <p style="color:#7FB3B8; font-size:0.75rem;">I can help you with:</p>
+            <ul><li>Arduino sketch programming</li><li>Connecting sensors/actuators</li><li>Arduino Cloud configuration</li><li>Circuit debugging</li></ul></div>`;
+        return;
+      }
+      msgs.innerHTML = state.transcriptions.map(e => `
+        <div class="transcription-entry ${e.role}">
+          <div class="transcription-label">${e.role === 'user' ? 'You' : 'HADJ Arduino'}</div>
+          <div class="transcription-bubble">${e.text}
+            <button class="bubble-copy-btn" onclick="copySingleMessage(\`${e.text.replace(/`/g, '\\`').replace(/\\/g, '\\\\')}\`, this)" title="Copy">
+              <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" /></svg>
+            </button>
+          </div>
+        </div>
+      `).join('');
+      msgs.scrollTop = msgs.scrollHeight;
+    }
+
+    // === Arduino Tools ===
+    async function handleFunctionCall(fc) {
+      if (fc.name === 'listArduinoDevices') {
+        const devices = [{ id: '1', name: 'Arduino Uno', type: 'Microcontroller' }, { id: '2', name: 'DHT22 Sensor', type: 'Temperature/Humidity' }, { id: '3', name: 'Servo Motor', type: 'Actuator' }, { id: '4', name: 'LCD 16x2', type: 'Display' }];
+        state.arduinoDevices = devices; updateTools(); return { status: 'success', devices };
+      }
+      if (fc.name === 'createArduinoSketch') {
+        const { name, description } = fc.args;
+        const proj = { id: Math.random().toString(36).substr(2, 5), name, description, code: `// ${name}\nvoid setup() {\n  Serial.begin(9600);\n}\nvoid loop() {\n  // ${description || 'Main code'}\n}` };
+        state.currentProject = proj; updateTools(); return { status: 'success', message: `Sketch "${name}" created`, code: proj.code };
+      }
+      if (fc.name === 'getArduinoDocumentation') {
+        const docs = { digitalRead: 'Reads a digital pin value (HIGH/LOW).', analogRead: 'Reads an analog pin value (0-1023).', digitalWrite: 'Writes HIGH/LOW to a digital pin.', analogWrite: 'Generates a PWM signal (0-255).', pinMode: 'Configures a pin: INPUT, OUTPUT, or INPUT_PULLUP.', delay: 'Pause in milliseconds.' };
+        return { status: 'success', topic: fc.args.topic, documentation: docs[fc.args.topic] || 'See docs.arduino.cc' };
+      }
+      return { error: 'Unknown function' };
+    }
+
+    window.removeDevice = (id) => { state.arduinoDevices = state.arduinoDevices.filter(d => d.id !== id); updateTools(); };
+    window.removeProject = () => { state.currentProject = null; updateTools(); };
+
+    // === Session ===
+    async function startSession() {
+      if (!state.apiKey) { elements.apiKeyPrompt.style.display = 'flex'; return; }
+      try {
+        updateStatus('CONNECTING');
+        state.audioContextIn = new (window.AudioContext || window.webkitAudioContext)({ sampleRate: 16000 });
+        state.audioContextOut = new (window.AudioContext || window.webkitAudioContext)({ sampleRate: 24000 });
+        state.nextStartTime = 0;
+        const ai = new GoogleGenAI({ apiKey: state.apiKey });
+        state.mediaStream = await navigator.mediaDevices.getUserMedia({ audio: true, video: { width: { ideal: 640 }, height: { ideal: 480 } } });
+        elements.video.srcObject = state.mediaStream;
+        state.session = await ai.live.connect({
+          model: 'gemini-2.5-flash-native-audio-preview-09-2025',
+          callbacks: {
+            onopen: () => {
+              updateStatus('LISTENING');
+              const src = state.audioContextIn.createMediaStreamSource(state.mediaStream);
+              const sp = state.audioContextIn.createScriptProcessor(4096, 1, 1);
+              sp.onaudioprocess = (e) => { state.session?.sendRealtimeInput({ media: createPcmBlob(e.inputBuffer.getChannelData(0)) }); };
+              src.connect(sp); sp.connect(state.audioContextIn.destination);
+              state.frameInterval = setInterval(() => {
+                if (elements.video.readyState >= 2) {
+                  const ctx = elements.canvas.getContext('2d');
+                  elements.canvas.width = elements.video.videoWidth;
+                  elements.canvas.height = elements.video.videoHeight;
+                  ctx.drawImage(elements.video, 0, 0);
+                  elements.canvas.toBlob(async (blob) => { if (blob) state.session?.sendRealtimeInput({ media: { data: await blobToBase64(blob), mimeType: 'image/jpeg' } }); }, 'image/jpeg', 0.6);
+                }
+              }, 1000);
+            },
+            onmessage: async (msg) => {
+              if (msg.toolCall) for (const fc of msg.toolCall.functionCalls) { const r = await handleFunctionCall(fc); state.session?.sendToolResponse({ functionResponses: { id: fc.id, name: fc.name, response: { result: r } } }); }
+              if (msg.serverContent?.outputTranscription) state.currentOutputTranscription += msg.serverContent.outputTranscription.text;
+              if (msg.serverContent?.inputTranscription) state.currentInputTranscription += msg.serverContent.inputTranscription.text;
+              if (msg.serverContent?.turnComplete) {
+                const u = state.currentInputTranscription.trim(), a = state.currentOutputTranscription.trim();
+                if (u) state.transcriptions.push({ id: Math.random().toString(36).substr(2, 9), role: 'user', text: u, timestamp: Date.now() });
+                if (a) state.transcriptions.push({ id: Math.random().toString(36).substr(2, 9), role: 'agent', text: a, timestamp: Date.now() });
+                updateTranscriptions(); state.currentInputTranscription = ''; state.currentOutputTranscription = ''; updateStatus('LISTENING');
+              }
+              const b64 = msg.serverContent?.modelTurn?.parts[0]?.inlineData?.data;
+              if (b64) {
+                updateStatus('SPEAKING');
+                const ctx = state.audioContextOut; state.nextStartTime = Math.max(state.nextStartTime, ctx.currentTime);
+                const buf = await decodeAudioData(decode(b64), ctx, 24000, 1);
+                const s = ctx.createBufferSource(); s.buffer = buf; s.connect(ctx.destination);
+                s.addEventListener('ended', () => state.activeSources.delete(s));
+                s.start(state.nextStartTime); state.nextStartTime += buf.duration; state.activeSources.add(s);
+              }
+              if (msg.serverContent?.interrupted) { state.activeSources.forEach(s => s.stop()); state.activeSources.clear(); state.nextStartTime = 0; updateStatus('LISTENING'); }
+            },
+            onerror: (e) => { console.error(e); updateStatus('ERROR'); stopSession(); },
+            onclose: () => stopSession()
+          },
+          config: {
+            responseModalities: ['AUDIO'],
+            speechConfig: { voiceConfig: { prebuiltVoiceConfig: { voiceName: 'Kore' } } },
+            systemInstruction: 'You are HADJ Arduino Assistant, specialized in Arduino. You help with sketches, sensors/actuators, and Arduino Cloud. You can see the user via camera. Tools: list devices, create sketches, documentation. Keep responses brief and technical.',
+            tools: [{ functionDeclarations: [
+              { name: 'listArduinoDevices', description: 'Lists available Arduino devices.', parameters: { type: 'OBJECT', properties: {}, required: [] } },
+              { name: 'createArduinoSketch', description: 'Creates a new Arduino sketch.', parameters: { type: 'OBJECT', properties: { name: { type: 'STRING' }, description: { type: 'STRING' } }, required: ['name'] } },
+              { name: 'getArduinoDocumentation', description: 'Arduino documentation lookup.', parameters: { type: 'OBJECT', properties: { topic: { type: 'STRING' } }, required: ['topic'] } }
+            ] }],
+            inputAudioTranscription: {},
+            outputAudioTranscription: {}
+          }
+        });
+      } catch (err) { console.error(err); updateStatus('ERROR'); alert('Error: camera/microphone or API unavailable'); }
+    }
+
+    async function stopSession() {
+      if (state.frameInterval) { clearInterval(state.frameInterval); state.frameInterval = null; }
+      if (state.session) { state.session.close(); state.session = null; }
+      if (state.mediaStream) { state.mediaStream.getTracks().forEach(t => t.stop()); state.mediaStream = null; }
+      if (state.audioContextIn) { await state.audioContextIn.close(); state.audioContextIn = null; }
+      if (state.audioContextOut) { await state.audioContextOut.close(); state.audioContextOut = null; }
+      state.activeSources.forEach(s => s.stop()); state.activeSources.clear(); updateStatus('IDLE');
+    }
+
+    elements.controlBtn.addEventListener('click', async () => {
+      if (state.status === 'IDLE' || state.status === 'ERROR') {
+        elements.controlBtn.disabled = true; await startSession(); elements.controlBtn.disabled = false;
+        elements.controlBtn.className = 'control-btn stop'; elements.btnText.textContent = 'Stop';
+        elements.controlBtn.querySelector('svg').outerHTML = `<svg fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zM8 7a1 1 0 00-1 1v4a1 1 0 001 1h4a1 1 0 001-1V8a1 1 0 00-1-1H8z" clip-rule="evenodd" /></svg>`;
+      } else {
+        await stopSession();
+        elements.controlBtn.className = 'control-btn start'; elements.btnText.textContent = 'Start Assistant';
+        elements.controlBtn.querySelector('svg').outerHTML = `<svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 10l4.553-2.276A1 1 0 0121 8.618v6.764a1 1 0 01-1.447.894L15 14M5 18h8a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z" /></svg>`;
+      }
+    });
+
+    window.saveApiKey = () => { const k = elements.apiKeyInput.value.trim(); if (k) { state.apiKey = k; localStorage.setItem('gemini_api_key', k); elements.apiKeyPrompt.style.display = 'none'; startSession(); } };
+
+    updateStatus('IDLE'); updateTools(); updateTranscriptions();
+  </script>
+</body>
+</html>
